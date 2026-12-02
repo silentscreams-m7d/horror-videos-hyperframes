@@ -1,0 +1,35 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'index.html'
+      - 'compositions/**'
+      - 'assets/**'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Chrome for HyperFrames
+        run: npx --yes hyperframes@0.10.8 browser ensure
+
+      - name: Render to MP4
+        run: npx --yes hyperframes@0.10.8 render --output renders/output.mp4
+
+      - name: Upload video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: renders/output.mp4
+          if-no-files-found: error
