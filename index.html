@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ground: #000000;
+        --blood: #d90429;
+        --ember: #ff2a1f;
+        --ink: #f5f0e8;
+        --dim: #9a8f85;
       }
       * {
         margin: 0;
@@ -25,18 +26,68 @@
         background: var(--ground);
       }
       #root {
+        position: relative;
         width: 100%;
         height: 100%;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
-        font-family: var(--font-display);
+        font-family: sans-serif;
+        overflow: hidden;
+      }
+      #glow {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1400px;
+        height: 900px;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(ellipse at center, rgba(217, 4, 41, 0.28) 0%, rgba(0, 0, 0, 0) 65%);
+      }
+      #vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.85) 100%);
+      }
+      #kicker {
+        color: var(--dim);
+        font-size: 34px;
+        font-weight: 600;
+        letter-spacing: 0.55em;
+        text-transform: uppercase;
+        margin-bottom: 34px;
       }
       #title {
+        color: var(--blood);
+        font-size: 150px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        line-height: 1;
+        text-align: center;
+        text-shadow: 0 0 28px rgba(255, 42, 31, 0.55), 0 0 90px rgba(217, 4, 41, 0.35);
+      }
+      #rule {
+        width: 520px;
+        height: 4px;
+        background: var(--blood);
+        margin: 44px 0 36px 0;
+        transform-origin: center;
+      }
+      #subtitle {
         color: var(--ink);
-        font-size: 72px;
+        font-size: 54px;
         font-weight: 600;
-        letter-spacing: -0.03em;
+        letter-spacing: 0.14em;
+        text-align: center;
+      }
+      #tag {
+        color: var(--dim);
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.4em;
+        text-transform: uppercase;
+        margin-top: 26px;
       }
     </style>
   </head>
@@ -49,11 +100,44 @@
       data-width="1920"
       data-height="1080"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <div id="glow" class="clip" data-start="0" data-duration="10" data-track-index="0">
+        <div id="glow-inner"></div>
+      </div>
+      <div id="vignette" class="clip" data-start="0" data-duration="10" data-track-index="0"></div>
+      <div id="kicker" class="clip" data-start="0.3" data-duration="9.7" data-track-index="1">
+        <span id="kicker-inner">Hindi Horror Stories</span>
+      </div>
+      <div id="title-wrap" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <h1 id="title">SILENT<br />SCREAMS</h1>
+      </div>
+      <div id="rule-wrap" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <div id="rule"></div>
+      </div>
+      <div id="subtitle-wrap" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <div id="subtitle">AADHI RAAT KI KAHANI</div>
+      </div>
+      <div id="tag-wrap" class="clip" data-start="0" data-duration="10" data-track-index="1">
+        <div id="tag">Episode 1</div>
+      </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
+      tl.fromTo("#glow", { opacity: 0 }, { opacity: 1, duration: 3, ease: "power2.out" }, 0);
+      tl.fromTo("#kicker-inner", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.3);
+      tl.to("#kicker-inner", { opacity: 0, duration: 0.7 }, 9.0);
+      tl.fromTo("#title", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" }, 0.5);
+      tl.to("#title", { opacity: 0.12, duration: 0.12 }, 2.0);
+      tl.to("#title", { opacity: 1, duration: 0.12 }, 2.15);
+      tl.to("#title", { opacity: 0.25, duration: 0.1 }, 2.5);
+      tl.to("#title", { opacity: 1, duration: 0.15 }, 2.65);
+      tl.to("#title", { opacity: 0, duration: 0.8, ease: "power1.in" }, 9.0);
+      tl.fromTo("#rule", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.out" }, 1.2);
+      tl.to("#rule", { opacity: 0, duration: 0.7 }, 9.0);
+      tl.fromTo("#subtitle", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 4.0);
+      tl.to("#subtitle", { opacity: 0, duration: 0.7 }, 9.0);
+      tl.fromTo("#tag", { opacity: 0 }, { opacity: 1, duration: 0.9, ease: "power2.out" }, 5.2);
+      tl.to("#tag", { opacity: 0, duration: 0.7 }, 9.0);
+      window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
       tl.seek(0);
     </script>
